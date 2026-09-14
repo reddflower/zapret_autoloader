@@ -1,11 +1,14 @@
 @echo off
-set "LOCAL_VERSION=1.1"
+set "LOCAL_VERSION=1.1b"
 set "GITHUB_VERSION_URL=https://reddflower.github.io/autoloader_version.html"
 set "GITHUB_DOWNLOAD_URL=https://github.com/reddflower/zapret_autoloader/releases/latest"
 chcp 437 > nul
 setlocal enableDelayedExpansion
+cd /d "%~dp0"
 
 color 0F
+
+if exist "%~dp0autodivert.bat" set "autodivert=1"
 
 if not exist "%~dp0service.bat" set "no-zapret=0"
 
@@ -64,6 +67,7 @@ echo.
 echo      3. Fixs menu
 echo.
 echo      0. Exit
+if "%autodivert%"=="1" call :PrintWhiteGreen "     AD. " "Open AutoDivert menu"
 echo.
 if "%new_version%"=="avaible" call :PrintGreen "     upd. For update %GITHUB_VERSION%"
 echo   ----------------------------------------
@@ -82,10 +86,15 @@ if "%menu_choice%"=="1" (
 if "%menu_choice%"=="2" goto zapret_menu
 if "%menu_choice%"=="3" goto fixs_menu
 if "%menu_choice%"=="0" exit /b
-if "%menu_choice%"=="upd" start "" "%GITHUB_DOWNLOAD_URL%"
-if "%menu_choice%"=="update" start "" "%GITHUB_DOWNLOAD_URL%"
+if /i "%menu_choice%"=="upd" start "" "%GITHUB_DOWNLOAD_URL%"
+if /i "%menu_choice%"=="update" start "" "%GITHUB_DOWNLOAD_URL%"
 
-if "%menu_choice%"=="a" goto test
+if /i "%menu_choice%"=="ad" (
+    if "%autodivert%"=="1" (
+        call autodivert.bat
+	exit
+    )
+)
 
 goto menu
 
@@ -109,6 +118,7 @@ echo.
 echo      4. Minecraft (25565 port) [GENERALS]
 echo.
 echo      0. exit
+if "%autodivert%"=="1" call :PrintWhiteGreen "     AD. " "Open AutoDivert hosts.txt"
 echo.
 echo   ----------------------------------------
 echo.
@@ -124,6 +134,15 @@ if "%fixs_choice%"=="2" call :host_fix "https://raw.githubusercontent.com/reddfl
 if "%fixs_choice%"=="3" call :host_fix "https://raw.githubusercontent.com/reddflower/zapret_autoloader/refs/heads/main/fix_list/spotify"
 if "%fixs_choice%"=="4" goto minecraft_fix
 if "%fixs_choice%"=="0" goto menu
+
+if /i "%fixs_choice%"=="ad" (
+    if "%autodivert%"=="1" (
+	explorer /select,"%SystemRoot%\System32\drivers\etc\hosts"
+        start "" notepad %~dp0/AutoDivert/hosts.txt
+	goto fixs_menu
+    )
+)
+
 goto fixs_menu
 
 :: HOST FIX ========================================================
@@ -379,3 +398,5 @@ exit /b
 
 
 :: "winws.exe" ^ DONT. INSTALL. AUTOLOADER. FROM. INSTALL SERVICE. FROM SERVICE.BAT. run autoloader.bat yourself, dolbaeb
+
+
