@@ -18,5 +18,5 @@
 > 
 > После первого запуска Autoloader пропадёт из списков Zapret'а
 
-[<img src="https://cdn-icons-png.flaticon.com/128/1384/1384060.png" height=50 />](https://discord.gg/kN6R2c6nX9)
-[<img src="https://cdn-icons-png.flaticon.com/128/5968/5968756.png" height=50 />](https://www.youtube.com/@redd.flower)
+[<img src="https://cdn-icons-png.flaticon.com/128/1384/1384060.png" height=50 />](https://www.youtube.com/@redd.flower)
+[<img src="https://cdn-icons-png.flaticon.com/128/5968/5968756.png" height=50 />](https://discord.gg/kN6R2c6nX9)
