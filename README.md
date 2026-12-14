@@ -2,7 +2,8 @@
 
 > [!IMPORTANT]
 > Autoloader — это неофициальное дополнение (не форк) для Zapret'а от Flowseal. https://github.com/Flowseal/zapret-discord-youtube
-> Поддерживается для версий Zapret'a - `1.9.7` и выше
+> Поддерживается для версий Zapret'a - от `1.9.7` до `1.10.4`
+> (С версии `2.0.0` Zapret перешёл на другой движок)
 
 > [!TIP]
 > Поместите Autoloader в папку с Zapret, затем отдельно запустите Autoloader и установите, выбрав функцию `Install AutoLoader`.
